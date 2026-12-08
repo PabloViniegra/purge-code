@@ -1,6 +1,6 @@
 # purge-code
 
-An agent skill for finding dead code, duplication and unnecessary abstractions in JavaScript, TypeScript, Python, Go and Rust projects. It checks dynamic references, proposes batches for approval, and verifies changes with the project's own checks.
+An agent skill for finding dead code, duplication and unnecessary abstractions in JavaScript, TypeScript (including Vue 2 and Vue 3), Python, Go, Rust and Java projects. It checks dynamic references, proposes batches for approval, and verifies changes with the project's own checks.
 
 ## Install
 
@@ -8,7 +8,7 @@ An agent skill for finding dead code, duplication and unnecessary abstractions i
 npx skills add PabloViniegra/purge-code
 ```
 
-From a local checkout, run `npx skills add . --list` to preview discovery. The bundled check detector and line counter use Python 3 (3.11+ recommended) and the standard library.
+From a local checkout, run `npx skills add . --list` to preview discovery. The bundled check detector and line counter use Python 3 (3.11+ recommended) and the standard library. Their tests run with `python3 -m unittest discover -s skills/purge-code/tests`.
 
 ## Usage
 

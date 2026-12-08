@@ -45,7 +45,7 @@ Read `../javascript-typescript.md` first.
 
 - Wrapper components that only forward all props to one child with nothing added.
 - Custom hooks that wrap a single `useState` with no logic (`useToggle` duplicated in several files → keep one).
-- `useEffect` with an empty body or only `console.log`.
+- `useEffect` with an empty body. An effect that only logs is report-only.
 - Prop drilling helpers duplicated per page; duplicated `types.ts` per feature describing the same API response.
 - Next.js: `'use client'` added to every file — removing it changes bundling and can break hooks; report, do not remove (high risk).
 - Next.js: API route handlers that only proxy to another internal function also used by Server Components — keep the route if external clients call it.

@@ -1,4 +1,4 @@
-# Python / Flask reference
+# Python reference (Flask, Django, FastAPI)
 
 ## Finding candidates
 
@@ -9,6 +9,8 @@
 ## Dynamic-usage traps
 
 - Flask: view functions are registered by decorator and referenced by `url_for("endpoint")` strings and in Jinja templates. Search template folders.
+- Django: apps listed in `INSTALLED_APPS`, models referenced as `"app.Model"` strings (`ForeignKey`, `apps.get_model`, settings such as `AUTH_USER_MODEL`), URL names used by `reverse()` and `{% url %}`, management commands, template tags and filters, `admin.py`, `apps.py` `ready()` and signal receivers found by module path, middleware and context processors listed in settings, model fields used by migrations, serializers and templates.
+- FastAPI: route functions registered by decorator, dependencies used only through `Depends(...)`, Pydantic model fields that define the request/response schema, `lifespan`/startup handlers, exception handlers.
 - Blueprints, `app.register_blueprint`, CLI commands (`@app.cli.command`), `before_request`/`errorhandler` hooks, Celery tasks referenced by name.
 - `getattr(obj, name)`, `importlib.import_module`, entry points in `pyproject.toml`/`setup.cfg`, plugin registries, `__all__`.
 - `__init__.py` re-exports are public API for packages.

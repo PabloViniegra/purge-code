@@ -50,7 +50,7 @@ Language-level rules shared by every JS/TS project. Read the framework file in `
 ## JS/TS-specific slop
 
 - Utility files re-implementing `lodash`-style helpers already provided by the language (`isEmpty`, `uniq`, `groupBy` → `Object.groupBy` if the target supports it).
-- `try { ... } catch (e) { throw e }`, `catch (e) { console.error(e); throw e }` duplicated at every layer.
-- `console.log` debugging leftovers (not logging libraries).
+- `try { ... } catch (e) { throw e }` duplicated at every layer. `catch (e) { console.error(e); throw e }` is report-only, because removing it changes output.
+- `console.log` debugging leftovers: report only (see `slop-patterns.md`).
 - Classes with only static members → plain exported functions.
 - Constants objects duplicated between frontend and backend packages of a monorepo → keep (cross-package changes are high risk) and report.

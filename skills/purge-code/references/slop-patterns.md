@@ -37,8 +37,8 @@ Catalog of patterns that inflate AI-generated code. Each entry: what it looks li
 ## 3. Defensive noise
 
 - **Checks for impossible states** already excluded by types, by the caller, or by an earlier check (null-checks on non-nullable values, re-checking a validated value).
-- **try/catch that rethrows unchanged**, or catches only to log and rethrow the same error, or wraps code that cannot throw.
-  *Trap:* a catch that changes the error type/message, or logs something important, is behavior.
+- **try/catch that rethrows unchanged**, or wraps code that cannot throw. A catch that only logs and rethrows is report-only.
+  *Trap:* a catch that changes the error type/message, or logs anything, is behavior.
 - **Redundant default values** equal to the language default.
 - **Early-return guards repeated** in each function of a call chain for the same condition.
 
@@ -48,8 +48,7 @@ Catalog of patterns that inflate AI-generated code. Each entry: what it looks li
 - Commented-out code blocks.
 - Branches on constants or feature flags that are permanently fixed.
 - `TODO` scaffolding: empty functions, placeholder classes, unused enum members, unused types.
-- Debug leftovers: `print`/`console.log`/`fmt.Println` used for debugging (not logging that is part of behavior).
-  *Trap:* stdout output in a CLI is behavior.
+- Debug leftovers: `print`/`console.log`/`fmt.Println` used for debugging. Report only: any output can be observed, and stdout in a CLI is behavior. Remove only inside code that is provably unreachable or only used by tests.
 
 ## 5. Comment and documentation noise
 
